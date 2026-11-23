@@ -13,7 +13,6 @@
   --ff-ja: "Noto Sans JP", system-ui, sans-serif;
   --ff-en: "Inter", system-ui, sans-serif;
   --ff-mono: "JetBrains Mono", ui-monospace, monospace;
-  --radius: 4px;
 }
 
 /* ===== Base ===== */
@@ -48,14 +47,14 @@ nav.nav {
 }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--paper); text-decoration: none; }
 .brand-mark {
-  width: 32px; height: 32px; border-radius: 4px;
+  width: 32px; height: 32px;
   background: var(--paper); object-fit: contain; display: block;
 }
 .brand-jp { font-size: 16px; line-height: 1.1; }
 .nav-links { margin-left: auto; display: flex; gap: 2px; align-items: center; }
 .nav-links a {
   color: var(--paper); font-size: 14px; padding: 6px 10px;
-  border-radius: var(--radius); font-weight: 500; opacity: 0.85;
+  font-weight: 500; opacity: 0.85;
   text-decoration: none;
 }
 .nav-links a:hover, .nav-links a.active {
@@ -63,7 +62,7 @@ nav.nav {
 }
 .lang-btn {
   border: 1px solid rgba(255, 255, 255, 0.4); background: transparent;
-  font: 600 12px var(--ff-en); padding: 5px 9px; border-radius: var(--radius);
+  font: 600 12px var(--ff-en); padding: 5px 9px;
   color: var(--paper); cursor: pointer; opacity: 0.9; text-decoration: none;
 }
 .lang-btn:hover { background: rgba(255, 255, 255, 0.15); border-color: var(--paper); opacity: 1; }
@@ -78,7 +77,7 @@ nav.nav {
     padding: 10px 20px 14px;
   }
   .nav-links.open a {
-    padding: 9px 8px; border-radius: 0;
+    padding: 9px 8px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.15);
   }
 }
@@ -127,7 +126,7 @@ main em { font-style: italic; color: var(--ink); }
 main nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 main nav a {
   font: 600 13px var(--ff-en); padding: 6px 13px;
-  border: 1px solid var(--rule-strong); border-radius: var(--radius);
+  border: 1px solid var(--rule-strong);
   color: var(--ink-2); letter-spacing: 0.02em; text-decoration: none;
 }
 main nav a:hover {
@@ -171,7 +170,7 @@ main nav a:hover {
 /* ===== Special: Cards ===== */
 .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
 .card {
-  border: 1px solid var(--rule); border-radius: var(--radius);
+  border: 1px solid var(--rule);
   padding: 14px 16px; background: var(--accent-soft);
   display: flex; flex-direction: column; gap: 6px;
   color: var(--ink); text-decoration: none; transition: border-color 0.15s;
