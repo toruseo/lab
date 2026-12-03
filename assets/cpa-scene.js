@@ -113,6 +113,7 @@
     // resize because the canvas can shrink under `max-width: 100%` on
     // narrow viewports. setTransform replaces the matrix (rather than
     // multiplying), so it's safe to call between frames.
+    let paused = false;
     function syncResolution() {
       const dpr = window.devicePixelRatio || 1;
       const rect = canvas.getBoundingClientRect();
@@ -121,6 +122,8 @@
       canvas.width  = Math.max(1, Math.round(cssW * dpr));
       canvas.height = Math.max(1, Math.round(cssH * dpr));
       ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
+      // Resizing clears the canvas; repaint the frozen frame while paused.
+      if (paused) draw();
     }
     syncResolution();
     if (typeof ResizeObserver !== 'undefined') {
@@ -438,23 +441,39 @@
     let t = 0, lastSpawn = 0;
     let lastTs = 0;
     let dtFrames = 1;
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      drawCyberAgents(t);
+      drawGround();
+      drawCityContent();
+      drawPulses();
+    }
     function frame(ts) {
       // requestAnimationFrame passes a DOMHighResTimeStamp in ms.
       const dtSec = lastTs ? Math.min(0.1, (ts - lastTs) / 1000) : 1 / 60;
       lastTs = ts;
       dtFrames = dtSec * 60;
       t += dtFrames;
-      ctx.clearRect(0, 0, W, H);
-      drawCyberAgents(t);
-      drawGround();
-      drawCityContent();
       if (t - lastSpawn > 60 && pulses.length < 4 && Math.random() < 0.55) {
         spawnPulse(); lastSpawn = t;
       }
-      drawPulses();
-      requestAnimationFrame(frame);
+      draw();
+      rafId = requestAnimationFrame(frame);
     }
-    requestAnimationFrame(frame);
+    let rafId = requestAnimationFrame(frame);
+
+    // Click toggles pause / resume. While paused, dtFrames = 0 so a
+    // resize-triggered draw() repaints the same frame without advancing it.
+    canvas.addEventListener('click', () => {
+      paused = !paused;
+      if (paused) {
+        cancelAnimationFrame(rafId);
+        dtFrames = 0;
+      } else {
+        lastTs = 0;
+        rafId = requestAnimationFrame(frame);
+      }
+    });
   }
 
   // ==================================================================
